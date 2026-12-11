@@ -1,0 +1,123 @@
+/* すべての箱の大きさを計算しやすくする */
+* {
+  box-sizing: border-box;
+}
+/* ページ全体：空のような水色 */
+body {
+  margin: 0;
+  background: linear-gradient(#b5e8ff, #f1faff);
+  color: #23435b;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+/* タイトル */
+header {
+  text-align: center;
+  background-color: #fff4b5;
+  border: 4px solid #ffd45c;
+  border-radius: 32px;
+  padding: 20px;
+  box-shadow: 0 6px 0 #e6b94b;
+}
+.sun {
+  font-size: 64px;
+}
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  line-height: 1.3;
+  margin: 0;
+  color: #174e78;
+}
+header p {
+  font-weight: bold;
+  margin-bottom: 0;
+}
+h2 {
+  font-size: 24px;
+  margin: 32px 0 0;
+}
+.hint {
+  margin-top: 4px;
+}
+/* 日付ごとの箱 */
+.day {
+  background-color: white;
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 2px solid #a6d9f3;
+}
+.day-title {
+  background-color: #d9f2ff;
+  border-radius: 14px;
+  padding: 8px 16px;
+  margin: 0 0 16px;
+  font-size: 23px;
+}
+/* カードを横に並べる。狭い画面では自動で折り返す */
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+}
+.weather-card {
+  text-align: center;
+  border-radius: 20px;
+  background-color: #f0f9ff;
+  padding: 14px 8px;
+  border: 2px solid #d5eaf5;
+}
+.weather-card.sunny {
+  background-color: #fff5ce;
+}
+.weather-card.rainy {
+  background-color: #e1edff;
+}
+.weather-card.cloudy {
+  background-color: #edf0f3;
+}
+.bold {
+  font-weight: bold;
+  font-size: 19px;
+}
+.weather-card img {
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+}
+.temperature {
+  font-size: 32px;
+  font-weight: bold;
+  color: #b44815;
+  margin: 0;
+}
+.weather-name {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 4px 0;
+}
+.advice {
+  font-size: 15px;
+  margin: 8px 0 0;
+}
+#status {
+  text-align: center;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  font-size: 13px;
+  padding: 16px;
+}
+@media (max-width: 380px) {
+  .day-grid {
+    grid-template-columns: 1fr;
+  }
+}
